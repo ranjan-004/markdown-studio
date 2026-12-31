@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkCraft — Live Markdown Editor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="workspace">
+    <aside id="sidebar" class="sidebar" aria-label="Notes sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-badge">M</span>
+          <h1>MarkCraft</h1>
+        </div>
+        <button id="newNoteBtn" class="btn-icon" type="button" title="New note" aria-label="Create new note">＋</button>
+      </div>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="Search notes..." aria-label="Search notes">
+      </div>
+      <ul id="noteList" class="note-list"></ul>
+      <div class="sidebar-footer">
+        <span id="saveStatus" class="muted">All changes saved</span>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebarToggle" class="btn-icon mobile-only" type="button" title="Toggle notes" aria-label="Toggle notes sidebar">☰</button>
+          <input id="noteTitleInput" class="title-input" type="text" placeholder="Untitled note" maxlength="100" aria-label="Note title">
+        </div>
+        <div class="topbar-actions">
+          <button id="copyHtmlBtn" class="chip-btn" type="button">Copy HTML</button>
+          <button id="exportMdBtn" class="chip-btn" type="button">.md</button>
+          <button id="exportHtmlBtn" class="chip-btn" type="button">.html</button>
+          <button id="printBtn" class="chip-btn" type="button">Print</button>
+          <button id="themeToggle" class="btn-icon" type="button" title="Toggle theme" aria-label="Toggle theme">☀️</button>
+        </div>
+      </header>
+
+      <div class="toolbar" role="toolbar" aria-label="Markdown formatting">
+        <button type="button" data-action="h1" title="Heading 1">H1</button>
+        <button type="button" data-action="h2" title="Heading 2">H2</button>
+        <button type="button" data-action="bold" title="Bold"><strong>B</strong></button>
+        <button type="button" data-action="italic" title="Italic"><em>I</em></button>
+        <button type="button" data-action="strike" title="Strikethrough"><s>S</s></button>
+        <button type="button" data-action="code" title="Inline code">&lt;/&gt;</button>
+        <button type="button" data-action="codeblock" title="Code block">{ }</button>
+        <button type="button" data-action="quote" title="Blockquote">“ ”</button>
+        <button type="button" data-action="list" title="Bullet list">• List</button>
+        <button type="button" data-action="task" title="Checklist">☑ Task</button>
+        <button type="button" data-action="table" title="Insert table">⊞ Table</button>
+        <button type="button" data-action="link" title="Insert link">🔗</button>
+      </div>
+
+      <div class="mobile-tabs">
+        <button class="mobile-tab active" data-view="editor" type="button">Editor</button>
+        <button class="mobile-tab" data-view="preview" type="button">Preview</button>
+      </div>
+
+      <main class="split-pane" data-view="editor">
+        <section class="pane editor-pane" aria-label="Markdown editor">
+          <textarea id="editorInput" spellcheck="true" placeholder="Write Markdown here..."></textarea>
+        </section>
+        <section class="pane preview-pane" aria-label="Rendered HTML preview">
+          <article id="previewOutput" class="markdown-body"></article>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <span id="wordCount">0 words</span>
+        <span id="charCount">0 characters</span>
+        <span id="readTime">1 min read</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
